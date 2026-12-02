@@ -28,7 +28,7 @@ CHAPTERS.push({
   init(G) { for (const x of [460, 1620, 2700, 3500, 4700, 5200]) G.flies.push({ x, seed: x * .37 }); },
   paint(L) {
     const ch = this, T = x => ch.terrain(x), W = ch.worldW, pinks = [[346, 72, 85], [340, 65, 81], [352, 75, 89]];
-    return [
+    return KyotoArt.steps(ch, L, [                                     // sprites from art/kyoto when present, else these
       () => {
         const s = L.sky(), p = new Painter(s.g, 11);
         p.wash(0, 0, VW, VH, [[0, [206, 46, 80]], [.42, [34, 68, 88]], [.72, [14, 72, 86]], [1, [350, 55, 88]]]);
@@ -111,7 +111,7 @@ CHAPTERS.push({
           else L.sprite(cx - 160, 610, 320, 120, 1.3, g => { const p = new Painter(g, X); for (let i = 0; i < 9; i++) grassTuft(p, cx + p.rr(-130, 130), 735, p.rr(50, 100), [108, 36, 26], 7); p.speckle(cx - 130, 660, 260, 50, [346, 80, 82], 14, 4, .9); });
         }
       },
-    ];
+    ]);
   },
   live(name, g, t, G, ox) {
     if (name !== 'ground') return;

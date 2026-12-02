@@ -29,6 +29,7 @@ function drawShadow(g, x, y, w, a) {
 
 const KID = { coat: [44, 88, 60], scarf: [6, 74, 54], hair: [24, 40, 22], skin: [26, 62, 80], pants: [222, 32, 34], boot: [22, 40, 28], pack: [172, 34, 42] };
 function drawKid(g, k, t) {
+  if (Art.kid(g, k, t)) return;                        // cut-out puppet, when the part sprites are loaded
   const bs = Math.floor(t * 6) * .731, sp = clamp(Math.abs(k.vx) / 220, 0, 1), air = !k.onGround;
   const ph = k.phase, sw = air ? .55 : Math.sin(ph) * .62 * sp;
   const bob = air ? 0 : Math.abs(Math.cos(ph)) * 2.6 * sp + Math.sin(t * 2.2) * .5;
@@ -77,6 +78,7 @@ function drawKid(g, k, t) {
 
 const DOG = { fur: [36, 60, 84], patch: [24, 52, 50], dark: [20, 30, 18], band: [6, 74, 54] };
 function drawDog(g, d, t) {
+  if (Art.dog(g, d, t)) return;
   const bs = Math.floor(t * 6) * .913 + 3, sp = clamp(Math.abs(d.vx) / 240, 0, 1), ph = d.phase, sit = d.sit || 0, nose = d.nose || 0;
   const happy = d.happy > 0, air = !d.onGround;
   const dsc = d.scale || 1;

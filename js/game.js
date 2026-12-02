@@ -69,7 +69,7 @@
     freeL(G.L);
     const ch = CHAPTERS[i], T = x => ch.terrain(x);
     Object.assign(G, { chIdx: i, ch, L: makeL(ch), state: 'card', st: 0, stepI: 0, birds: [], flies: [], sparks: [], cam: 0, lineIdx: 0, say: null, sayQ: [], ending: 0, fade: 0, hintT: 0 });
-    G.steps = ch.paint(G.L); G.card = makeCard(ch); ch.init(G); G.found[ch.id] = 0;
+    G.steps = null; Art.on = false; G.card = makeCard(ch); ch.init(G); G.found[ch.id] = 0;
     G.keeps = ch.keeps.map((k, j) => ({ x: k.x, dy: k.dy, hidden: !!k.buried, got: false, pop: 0, seed: j * 1.7 }));
     G.plats = ch.platforms.map(p => ({ x: p.x, w: p.w, y: T(p.x + p.w / 2) - p.h }));
     G.ferries = ch.ferries.map(f => ({ x0: f.x0, x1: f.x1, gx: f.x0 + 54, y: T(f.x0 - 10) - 3, v: 0, side: -1, aboard: false, moving: false }));
@@ -305,7 +305,7 @@
   }
   function centerText(text, y, font, a, c) { g.font = font; g.textAlign = 'center'; g.fillStyle = hsl(c || INK, a === undefined ? 1 : a); g.fillText(text, VW / 2, y); }
   function drawCard() {
-    const ch = G.ch, a = smooth(G.st / .9), done = G.stepI >= G.steps.length;
+    const ch = G.ch, a = smooth(G.st / .9), done = G.steps && G.stepI >= G.steps.length;
     g.fillStyle = hsl(CREAM); g.fillRect(0, 0, VW, VH);
     g.globalAlpha = a; g.drawImage(G.card, VW / 2 - 310, 400, 620, 170); g.globalAlpha = 1;
     centerText('CHAPTER ' + ch.num.toUpperCase(), 232, `500 19px ${SERIF}`, a * .7);
@@ -348,7 +348,8 @@
     else if (G.state === 'end') drawEnd();
     else if (G.state === 'card') {
       drawCard();
-      if (G.st > .25 && G.stepI < G.steps.length) G.steps[G.stepI++]();
+      if (!G.steps) { if (Art.settled()) G.steps = G.ch.paint(G.L); }                 // wait for art/ to load or fail
+      else if (G.st > .25 && G.stepI < G.steps.length) G.steps[G.stepI++]();
       else if (G.stepI >= G.steps.length && (G.st > 3.6 || G.skip)) { G.state = 'play'; G.st = 0; G.fade = 1; G.skip = false; }
     } else {
       update(dt); drawScene();

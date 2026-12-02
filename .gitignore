@@ -14,3 +14,8 @@ recordings/
 # OS / editor noise
 .DS_Store
 Thumbs.db
+
+# v2 tooling
+tools/.venv/
+art/_test/
+__pycache__/
