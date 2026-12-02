@@ -1,0 +1,16 @@
+# Large generated files stay out of git.
+# Recordings and renders live in recordings/ as numbered files: 01-v1-kyoto.mp4, 02-v2-....mov
+recordings/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.gif
+*.wav
+*.aiff
+*.zip
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
