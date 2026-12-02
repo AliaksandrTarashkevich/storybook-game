@@ -1,0 +1,552 @@
+{
+ "version": 1,
+ "stamp": 1796232878,
+ "sprites": {
+  "sky": {
+   "file": "sky.webp",
+   "w": 1536,
+   "h": 1024,
+   "kind": "plate",
+   "sheet": "01_sky.png",
+   "order": 0,
+   "box": [
+    0,
+    0,
+    1536,
+    1024
+   ]
+  },
+  "far": {
+   "file": "far.webp",
+   "w": 1536,
+   "h": 530,
+   "kind": "band",
+   "sheet": "02_far.png",
+   "order": 0,
+   "box": [
+    0,
+    494,
+    1536,
+    530
+   ]
+  },
+  "mid": {
+   "file": "mid.webp",
+   "w": 1536,
+   "h": 549,
+   "kind": "band",
+   "sheet": "03_mid.png",
+   "order": 0,
+   "box": [
+    0,
+    475,
+    1536,
+    549
+   ]
+  },
+  "near": {
+   "file": "near.webp",
+   "w": 1536,
+   "h": 716,
+   "kind": "band",
+   "sheet": "04_near.png",
+   "order": 0,
+   "box": [
+    0,
+    308,
+    1536,
+    716
+   ]
+  },
+  "ground": {
+   "file": "ground.webp",
+   "w": 1536,
+   "h": 511,
+   "kind": "band",
+   "sheet": "05_ground.png",
+   "order": 0,
+   "box": [
+    0,
+    513,
+    1536,
+    511
+   ]
+  },
+  "torii": {
+   "file": "torii.webp",
+   "w": 515,
+   "h": 846,
+   "kind": "sheet",
+   "sheet": "06_torii_bridge.png",
+   "order": 0,
+   "box": [
+    64,
+    91,
+    515,
+    846
+   ]
+  },
+  "rail": {
+   "file": "rail.webp",
+   "w": 867,
+   "h": 158,
+   "kind": "sheet",
+   "sheet": "06_torii_bridge.png",
+   "order": 1,
+   "box": [
+    619,
+    307,
+    867,
+    158
+   ]
+  },
+  "deck": {
+   "file": "deck.webp",
+   "w": 667,
+   "h": 109,
+   "kind": "sheet",
+   "sheet": "06_torii_bridge.png",
+   "order": 2,
+   "box": [
+    820,
+    765,
+    667,
+    109
+   ]
+  },
+  "toro": {
+   "file": "toro.webp",
+   "w": 267,
+   "h": 476,
+   "kind": "sheet",
+   "sheet": "07_props.png",
+   "order": 0,
+   "box": [
+    44,
+    281,
+    267,
+    476
+   ]
+  },
+  "lantern_post": {
+   "file": "lantern_post.webp",
+   "w": 223,
+   "h": 477,
+   "kind": "sheet",
+   "sheet": "07_props.png",
+   "order": 1,
+   "box": [
+    416,
+    280,
+    223,
+    477
+   ]
+  },
+  "stone_block": {
+   "file": "stone_block.webp",
+   "w": 448,
+   "h": 200,
+   "kind": "sheet",
+   "sheet": "07_props.png",
+   "order": 2,
+   "box": [
+    678,
+    558,
+    448,
+    200
+   ]
+  },
+  "signpost": {
+   "file": "signpost.webp",
+   "w": 294,
+   "h": 440,
+   "kind": "sheet",
+   "sheet": "07_props.png",
+   "order": 3,
+   "box": [
+    1206,
+    319,
+    294,
+    440
+   ]
+  },
+  "cherry_1": {
+   "file": "cherry_1.webp",
+   "w": 527,
+   "h": 477,
+   "kind": "sheet",
+   "sheet": "08_trees.png",
+   "order": 0,
+   "box": [
+    12,
+    246,
+    527,
+    477
+   ]
+  },
+  "cherry_2": {
+   "file": "cherry_2.webp",
+   "w": 437,
+   "h": 454,
+   "kind": "sheet",
+   "sheet": "08_trees.png",
+   "order": 1,
+   "box": [
+    578,
+    265,
+    437,
+    454
+   ]
+  },
+  "pine": {
+   "file": "pine.webp",
+   "w": 450,
+   "h": 460,
+   "kind": "sheet",
+   "sheet": "08_trees.png",
+   "order": 2,
+   "box": [
+    1062,
+    263,
+    450,
+    460
+   ]
+  },
+  "bamboo": {
+   "file": "bamboo.webp",
+   "w": 409,
+   "h": 971,
+   "kind": "sheet",
+   "sheet": "09_bamboo_fg.png",
+   "order": 0,
+   "box": [
+    35,
+    27,
+    409,
+    971
+   ]
+  },
+  "fg_bamboo": {
+   "file": "fg_bamboo.webp",
+   "w": 204,
+   "h": 977,
+   "kind": "sheet",
+   "sheet": "09_bamboo_fg.png",
+   "order": 1,
+   "box": [
+    519,
+    23,
+    204,
+    977
+   ]
+  },
+  "fg_branch": {
+   "file": "fg_branch.webp",
+   "w": 723,
+   "h": 512,
+   "kind": "sheet",
+   "sheet": "09_bamboo_fg.png",
+   "order": 2,
+   "box": [
+    771,
+    37,
+    723,
+    512
+   ]
+  },
+  "fg_grass": {
+   "file": "fg_grass.webp",
+   "w": 656,
+   "h": 369,
+   "kind": "sheet",
+   "sheet": "09_bamboo_fg.png",
+   "order": 3,
+   "box": [
+    812,
+    618,
+    656,
+    369
+   ]
+  },
+  "machiya_1": {
+   "file": "machiya_1.webp",
+   "w": 299,
+   "h": 464,
+   "kind": "sheet",
+   "sheet": "10_buildings.png",
+   "order": 0,
+   "box": [
+    27,
+    395,
+    299,
+    464
+   ]
+  },
+  "machiya_2": {
+   "file": "machiya_2.webp",
+   "w": 473,
+   "h": 336,
+   "kind": "sheet",
+   "sheet": "10_buildings.png",
+   "order": 1,
+   "box": [
+    365,
+    522,
+    473,
+    336
+   ]
+  },
+  "machiya_3": {
+   "file": "machiya_3.webp",
+   "w": 257,
+   "h": 463,
+   "kind": "sheet",
+   "sheet": "10_buildings.png",
+   "order": 2,
+   "box": [
+    874,
+    395,
+    257,
+    463
+   ]
+  },
+  "pagoda": {
+   "file": "pagoda.webp",
+   "w": 319,
+   "h": 741,
+   "kind": "sheet",
+   "sheet": "10_buildings.png",
+   "order": 3,
+   "box": [
+    1191,
+    117,
+    319,
+    741
+   ]
+  },
+  "kid_full": {
+   "file": "kid_full.webp",
+   "w": 188,
+   "h": 554,
+   "kind": "sheet",
+   "sheet": "11_kid_parts.png",
+   "order": 0,
+   "box": [
+    121,
+    26,
+    188,
+    554
+   ]
+  },
+  "kid_head": {
+   "file": "kid_head.webp",
+   "w": 289,
+   "h": 281,
+   "kind": "sheet",
+   "sheet": "11_kid_parts.png",
+   "order": 1,
+   "box": [
+    458,
+    138,
+    289,
+    281
+   ]
+  },
+  "kid_torso": {
+   "file": "kid_torso.webp",
+   "w": 218,
+   "h": 344,
+   "kind": "sheet",
+   "sheet": "11_kid_parts.png",
+   "order": 2,
+   "box": [
+    854,
+    170,
+    218,
+    344
+   ]
+  },
+  "kid_pack": {
+   "file": "kid_pack.webp",
+   "w": 194,
+   "h": 282,
+   "kind": "sheet",
+   "sheet": "11_kid_parts.png",
+   "order": 3,
+   "box": [
+    1221,
+    197,
+    194,
+    282
+   ]
+  },
+  "kid_arm_u": {
+   "file": "kid_arm_u.webp",
+   "w": 110,
+   "h": 220,
+   "kind": "sheet",
+   "sheet": "11_kid_parts.png",
+   "order": 4,
+   "box": [
+    66,
+    701,
+    110,
+    220
+   ]
+  },
+  "kid_arm_l": {
+   "file": "kid_arm_l.webp",
+   "w": 104,
+   "h": 267,
+   "kind": "sheet",
+   "sheet": "11_kid_parts.png",
+   "order": 5,
+   "box": [
+    328,
+    700,
+    104,
+    267
+   ]
+  },
+  "kid_thigh": {
+   "file": "kid_thigh.webp",
+   "w": 133,
+   "h": 255,
+   "kind": "sheet",
+   "sheet": "11_kid_parts.png",
+   "order": 6,
+   "box": [
+    580,
+    700,
+    133,
+    255
+   ]
+  },
+  "kid_shin": {
+   "file": "kid_shin.webp",
+   "w": 169,
+   "h": 286,
+   "kind": "sheet",
+   "sheet": "11_kid_parts.png",
+   "order": 7,
+   "box": [
+    855,
+    683,
+    169,
+    286
+   ]
+  },
+  "kid_scarf": {
+   "file": "kid_scarf.webp",
+   "w": 349,
+   "h": 133,
+   "kind": "sheet",
+   "sheet": "11_kid_parts.png",
+   "order": 8,
+   "box": [
+    1117,
+    752,
+    349,
+    133
+   ]
+  },
+  "dog_full": {
+   "file": "dog_full.webp",
+   "w": 435,
+   "h": 398,
+   "kind": "sheet",
+   "sheet": "12_dog_parts.png",
+   "order": 0,
+   "box": [
+    33,
+    62,
+    435,
+    398
+   ]
+  },
+  "dog_head": {
+   "file": "dog_head.webp",
+   "w": 307,
+   "h": 255,
+   "kind": "sheet",
+   "sheet": "12_dog_parts.png",
+   "order": 1,
+   "box": [
+    489,
+    166,
+    307,
+    255
+   ]
+  },
+  "dog_body": {
+   "file": "dog_body.webp",
+   "w": 398,
+   "h": 206,
+   "kind": "sheet",
+   "sheet": "12_dog_parts.png",
+   "order": 2,
+   "box": [
+    857,
+    220,
+    398,
+    206
+   ]
+  },
+  "dog_tail": {
+   "file": "dog_tail.webp",
+   "w": 120,
+   "h": 229,
+   "kind": "sheet",
+   "sheet": "12_dog_parts.png",
+   "order": 3,
+   "box": [
+    1345,
+    192,
+    120,
+    229
+   ]
+  },
+  "dog_leg_f": {
+   "file": "dog_leg_f.webp",
+   "w": 160,
+   "h": 378,
+   "kind": "sheet",
+   "sheet": "12_dog_parts.png",
+   "order": 4,
+   "box": [
+    264,
+    565,
+    160,
+    378
+   ]
+  },
+  "dog_thigh": {
+   "file": "dog_thigh.webp",
+   "w": 194,
+   "h": 301,
+   "kind": "sheet",
+   "sheet": "12_dog_parts.png",
+   "order": 5,
+   "box": [
+    655,
+    596,
+    194,
+    301
+   ]
+  },
+  "dog_shin": {
+   "file": "dog_shin.webp",
+   "w": 162,
+   "h": 226,
+   "kind": "sheet",
+   "sheet": "12_dog_parts.png",
+   "order": 6,
+   "box": [
+    1079,
+    706,
+    162,
+    226
+   ]
+  }
+ }
+}

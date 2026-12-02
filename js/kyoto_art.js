@@ -10,12 +10,12 @@
 const KyotoArt = {
   C: {
     // bands: tile = width of one repeat on the page, top = y of the strip's top edge, haze = warm veil over the layer
-    far: { tile: 1100, top: 235, haze: 0 },
-    mid: { tile: 1000, top: 385, haze: .1, pagoda: { X: 4250, base: 480, h: 230 } },
-    near: { tile: 1000, top: 290, haze: .04, houseH: 185, houseBase: 578, bambooBase: 584 },
-    ground: { tile: 760, surf: .035 },                    // surf: the walking line, as a share of the strip's height below its top edge
+    far: { tile: 1100, top: 205, haze: 0 },
+    mid: { tile: 1000, top: 300, haze: .1, pagoda: { X: 2380, base: 425, h: 270 } },
+    near: { tile: 860, top: 372, haze: .04, houseH: 185, houseBase: 578, bambooBase: 584 },
+    ground: { tile: 760, surf: .05 },                      // surf: the walking line, as a share of the strip's height below its top edge
     trees: { xs: [240, 1630, 2560, 3830, 5180], h: [350, 410], sink: 10 },
-    torii: { h: 240, dx: 6, sink: 14, front: [.55, .3, 1, 1] },   // front: the part of the gate (near pillar) redrawn over the characters
+    torii: { h: 240, dx: 6, sink: 30, front: [.55, .42, .88, 1] },   // front: the part of the gate (near pillar) redrawn over the characters
     toro: { h: 96, sink: 3, glow: .7 },
     post: { h: 168, ax: .2, sink: 2, glow: [.62, .8] },   // glow: where the lantern is inside the sprite (from its left, from its bottom)
     rail: { h: 44, back: -40, front: -30 },
@@ -89,13 +89,14 @@ const KyotoArt = {
     };
     const front = () => {
       if (!['torii', 'rail', 'fg_branch', 'fg_bamboo', 'fg_grass'].some(S)) return v1[5]();
-      L.sprite(620, 200, 900, 420, 1, g => {
+      L.sprite(620, 200, 900, 440, 1, g => {
         for (let x = 700; x <= 1390; x += 115) { if (S('torii')) sprPut(g, S('torii'), x + C.torii.dx, T(x) + C.torii.sink, C.torii.h, { crop: C.torii.front }); else torii(new Painter(g, 43 + x), x, T(x), 215, 'front'); }
       });
       L.sprite(1880, 400, 560, 230, 1, g => { if (S('rail')) sprWarp(g, S('rail'), T, 1900, 2420, C.rail.front, C.rail.h + 4); else bridgeRail(new Painter(g, 44), T, 1900, 2420, [8, 78, 50], -26, false); });
       const fb = S('fg_branch'), fbam = S('fg_bamboo'), fgr = S('fg_grass');
-      if (fb) C.fg.branch.forEach((X, i) => { const cx = L.fgx(X); L.sprite(cx - 300, -10, 600, 300, 1.3, g => sprFit(g, fb, cx - 300, -10, 600, 300, { flip: i % 2 === 1, alignY: 0 })); });
-      if (fbam) for (const X of C.fg.bamboo) { const cx = L.fgx(X); L.sprite(cx - 60, -20, 120, 780, 1.3, g => sprPut(g, fbam, cx, 770, 800)); }
+      // the branch is turned so that its sawn-off end is above the top of the page
+      if (fb) C.fg.branch.forEach((X, i) => { const cx = L.fgx(X), d = i % 2 ? -1 : 1; L.sprite(cx - 320, -10, 640, 450, 1.3, g => { g.translate(cx, 105); g.scale(d, 1); g.rotate(.6); sprPut(g, fb, 0, 0, 370, { ay: .5 }); }); });
+      if (fbam) for (const X of C.fg.bamboo) { const cx = L.fgx(X); L.sprite(cx - 100, -20, 200, 780, 1.3, g => sprPut(g, fbam, cx, 770, 800)); }
       if (fgr) for (const X of C.fg.grass) { const cx = L.fgx(X); L.sprite(cx - 190, 590, 380, 140, 1.3, g => sprFit(g, fgr, cx - 190, 590, 380, 150)); }
     };
     const need = ['sky', 'far', 'mid', 'near'], mine = [sky, far, mid, near, ground, front];

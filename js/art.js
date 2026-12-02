@@ -16,18 +16,18 @@ const Art = (() => {
     if (A.base === 'off' || location.protocol === 'file:') return;
     A.pending++;
     const dir = `${A.base}/${id}/`, set = {};
-    fetch(dir + 'manifest.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(m => Promise.all(Object.keys(m.sprites).map(name => new Promise(done => {
+    fetch(dir + 'manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(m => Promise.all(Object.keys(m.sprites).map(name => new Promise(done => {
       const img = new Image(), e = m.sprites[name];
       img.onload = () => { set[name] = { name, img, w: e.w, h: e.h }; done(); };
       img.onerror = () => { console.warn('art: missing', e.file); done(); };
-      img.src = dir + e.file;
+      img.src = dir + e.file + (m.stamp ? '?v=' + m.stamp : '');           // a re-cut sheet is never served from cache
     })))).then(() => { A.sets[id] = set; }, () => { /* no art: stay procedural */ }).then(() => { A.pending--; });
   };
   A.settled = () => A.pending === 0 || performance.now() - A.t0 > 8000;
   A.get = (id, name) => (A.sets[id] && A.sets[id][name]) || null;
   // a darker copy, for the limbs on the far side of a puppet
   A.dark = s => {
-    if (!s.dark) { const c = s.dark = document.createElement('canvas'); c.width = s.img.naturalWidth; c.height = s.img.naturalHeight; const g = c.getContext('2d'); g.drawImage(s.img, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(38,26,60,.3)'; g.fillRect(0, 0, c.width, c.height); }
+    if (!s.dark) { const c = s.dark = document.createElement('canvas'); c.width = s.img.naturalWidth; c.height = s.img.naturalHeight; const g = c.getContext('2d'); g.drawImage(s.img, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(70,42,36,.24)'; g.fillRect(0, 0, c.width, c.height); }
     return s.dark;
   };
 
@@ -43,10 +43,10 @@ const Art = (() => {
       scarf: { len: 24, wide: true, px: .9, py: .5 }, full: { len: 71 },
     },
     dog: {
-      hipF: [19, -17], hipH: [-17, -18], far: [-4, 0], tailAt: [-23, -27], headAt: [25, -38],
+      hipF: [19, -19], hipH: [-17, -22], far: [-4, 0], tailAt: [-23, -27], headAt: [25, -38],
       head: { len: 31, wide: true, px: .42, py: .55 }, body: { len: 54, wide: true, px: .5, py: .5, at: [0, -25] },
-      tail: { len: 23, px: .5, py: .94 }, leg_f: { len: 19, px: .5, py: .1 },
-      thigh: { len: 11, px: .5, py: .12, j: [.5, .88] }, shin: { len: 11.5, px: .4, py: .1 }, full: { len: 52 },
+      tail: { len: 23, px: .5, py: .94 }, leg_f: { len: 27, px: .5, py: .3 },
+      thigh: { len: 20, px: .5, py: .25, j: [.45, .86] }, shin: { len: 14.5, px: .4, py: .1 }, full: { len: 52 },
     },
   };
   function bone(g, s, r, x, y, a, dark, child) {

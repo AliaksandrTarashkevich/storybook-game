@@ -12,7 +12,7 @@ digits of its file name (see SHEETS). Three kinds:
 Writes <name>.webp, manifest.json and _preview.png (a labelled contact sheet).
 Needs pillow + numpy only (python3 -m venv tools/.venv; pip install pillow numpy).
 """
-import argparse, json, re, sys
+import argparse, json, re, sys, time
 from collections import deque
 from pathlib import Path
 import numpy as np
@@ -56,6 +56,9 @@ def key_magenta(img):
     K = np.median(a[sel], axis=0)                   # the background colour actually used
     m = np.clip(m0 / max(.3, min(K[0], K[2]) - K[1]), 0, 1)
     alpha = 1 - smoothstep(.42, .8, m)
+    # dull magenta left in small gaps between leaves and petals: weaker than the background, but the same hue (red = blue)
+    m2 = (np.minimum(R, B) - G - .6 * np.abs(R - B)) / max(.3, min(K[0], K[2]) - K[1])
+    alpha = np.minimum(alpha, 1 - smoothstep(.17, .25, m2))
     bg = alpha < .5
     # the edge band is polluted with magenta: repaint it from clean pixels further inside
     near_bg = pil_filter(bg.astype(np.float32), ImageFilter.MaxFilter(7)) > .5
@@ -210,7 +213,7 @@ def main():
             sprites[name] = {'file': f'{name}.webp', 'w': im.width, 'h': im.height, 'kind': kind, 'sheet': f.name, 'order': i, 'box': box}
             shown.append((name, im))
         print(f'{f.name:28s} {kind:5s} -> {", ".join(names)}')
-    (a.out / 'manifest.json').write_text(json.dumps({'version': 1, 'sprites': sprites}, indent=1))
+    (a.out / 'manifest.json').write_text(json.dumps({'version': 1, 'stamp': int(time.time()), 'sprites': sprites}, indent=1))
     preview(shown, a.out / '_preview.png')
     print(f'{len(sprites)} sprites -> {a.out}')
     for w in warn:
