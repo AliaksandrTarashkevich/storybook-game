@@ -1,5 +1,23 @@
 # The Long Way Home
 
+## What this is
+
+A recreation of a viral AI-made game demo, built for a YouTube video. The original is the storybook game
+["Getting there"](https://tesana.com/game/getting-there/play), made on the Tesana platform. Here the same idea
+(a calm side-scroller with a kid and a dog travelling home through painted places) is rebuilt from a prompt with
+**Claude Fable 5.2**, step by step. This project is not affiliated with the original's author or with Tesana.
+
+| Tag | What changed |
+|---|---|
+| `v1` | First playable version: four chapters (Kyoto, Venice, Arabian desert, Autumn Falls), everything painted in code, music and sound made live with Web Audio. |
+| `v2` | Kyoto switches to generated painted sprites (cut out of image-model sheets by `tools/cut_sprites.py`), and the kid and dog become cut-out puppets there. |
+
+## How to run
+
+Open `index.html` in a browser for the code-painted version (v1 look). For the painted Kyoto of `v2`, serve the folder
+over http: `python3 -m http.server 8771` and open http://localhost:8771. To see an older version: `git checkout v1`.
+
+
 A small, calm storybook side-scroller: a kid, a dog, and four chapters on the way home —
 Kyoto, Venice, the Arabian desert, Autumn Falls.
 
